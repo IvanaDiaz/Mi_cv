@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ivana Paola Díaz Sagredo — Ing. Pesquerías</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --sand:    #f5f0ea;
+      --fog:     #e8e2d9;
+      --seafoam: #c8d8d0;
+      --sage:    #a8bdb4;
+      --slate:   #6e8a82;
+      --ink:     #2d3b37;
+      --accent:  #8fa89e;
+      --white:   #fdfbf8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--sand);
+      color: var(--ink);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    header {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .wave-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .wave-bg svg { width: 100%; height: 100%; }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .hero-label {
+      font-size: .72rem;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin-bottom: 1.6rem;
+      opacity: 0;
+      animation: fadeUp .7s .2s cubic-bezier(.22,1,.36,1) forwards;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      line-height: 1.05;
+      color: var(--ink);
+      opacity: 0;
+      animation: fadeUp .8s .35s cubic-bezier(.22,1,.36,1) forwards;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--slate);
+    }
+
+    .divider {
+      width: 3rem;
+      height: 1px;
+      background: var(--sage);
+      margin: 2rem auto;
+      opacity: 0;
+      animation: scaleIn .6s .6s ease forwards;
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      letter-spacing: .08em;
+      color: var(--slate);
+      opacity: 0;
+      animation: fadeUp .7s .75s cubic-bezier(.22,1,.36,1) forwards;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .5rem;
+      opacity: 0;
+      animation: fadeIn 1s 1.4s ease forwards;
+    }
+
+    .scroll-hint span {
+      font-size: .65rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 3rem;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      animation: lineDrop 1.8s 1.6s ease infinite;
+    }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 5rem 2rem 8rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    section {
+      margin-bottom: 5rem;
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    section.visible { opacity: 1; transform: translateY(0); }
+
+    .section-label {
+      font-size: .68rem;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1.2rem;
+    }
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      color: var(--ink);
+      margin-bottom: 1.6rem;
+    }
+
+    p {
+      line-height: 1.85;
+      color: #4a5f58;
+      font-size: .95rem;
+      max-width: 620px;
+    }
+
+    /* ── CARDS ── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--fog);
+      border-radius: 12px;
+      padding: 1.8rem 1.6rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--seafoam), var(--sage));
+      opacity: 0;
+      transition: opacity .3s ease;
+    }
+
+    .card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(45,59,55,.08); }
+    .card:hover::before { opacity: 1; }
+
+    .card-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+
+    .card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      font-size: 1.15rem;
+      color: var(--ink);
+      margin-bottom: .4rem;
+    }
+
+    .card p { font-size: .85rem; color: var(--accent); line-height: 1.5; }
+
+    .card .meta {
+      font-size: .7rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-top: .8rem;
+    }
+
+    /* ── PROFILE STRIP ── */
+    .profile-strip {
+      background: var(--white);
+      border: 1px solid var(--fog);
+      border-radius: 16px;
+      padding: 2.4rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.8rem;
+    }
+
+    .avatar {
+      width: 88px; height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--seafoam), var(--sage));
+      display: grid;
+      place-items: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .profile-text h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 400;
+      font-size: 1.4rem;
+      color: var(--ink);
+    }
+
+    .profile-text span {
+      font-size: .8rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1rem; }
+
+    .skill-tag {
+      background: var(--white);
+      border: 1px solid var(--fog);
+      border-radius: 100px;
+      padding: .5rem 1.2rem;
+      font-size: .8rem;
+      letter-spacing: .05em;
+      color: var(--slate);
+      transition: background .25s, color .25s, border-color .25s;
+    }
+
+    .skill-tag:hover { background: var(--seafoam); border-color: var(--sage); color: var(--ink); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--fog);
+      position: relative;
+      z-index: 1;
+    }
+
+    footer p {
+      font-size: .75rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 auto;
+    }
+
+    /* ── KEYFRAMES ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn { to { opacity: 1; } }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scaleX(0); }
+      to   { opacity: 1; transform: scaleX(1); }
+    }
+    @keyframes lineDrop {
+      0%, 100% { opacity: .5; }
+      50%       { opacity: 1; }
+    }
+
+    @media (max-width: 600px) {
+      .profile-strip { flex-direction: column; text-align: center; }
+      main { padding: 3rem 1.25rem 6rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wave-bg">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#e8f0ed"/>
+          <stop offset="100%" stop-color="#f5f0ea"/>
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="900" fill="url(#g1)"/>
+      <ellipse cx="1200" cy="150" rx="420" ry="320" fill="#c8d8d0" opacity=".22"/>
+      <ellipse cx="200"  cy="700" rx="380" ry="260" fill="#a8bdb4" opacity=".15"/>
+      <path d="M0 600 Q360 480 720 560 Q1080 640 1440 520 L1440 900 L0 900 Z" fill="#d4e3de" opacity=".18"/>
+      <path d="M0 680 Q400 600 800 650 Q1100 700 1440 620 L1440 900 L0 900 Z" fill="#bfd1ca" opacity=".14"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-label">Curriculum Vitae &nbsp;·&nbsp; La Paz, B.C.S.</p>
+    <h1>Ivana Paola<br><em>Díaz Sagredo</em></h1>
+    <div class="divider"></div>
+    <p class="hero-sub">Ingeniería en Pesquerías &nbsp;·&nbsp; UABCS</p>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Ver más</span>
+    <div class="scroll-line"></div>
+  </div>
+</header>
+
+<main>
+
+  <section id="perfil">
+    <p class="section-label">Sobre mí</p>
+    <h2>Perfil Profesional</h2>
+    <div class="profile-strip">
+      <div class="avatar">IP</div>
+      <div class="profile-text">
+        <h3>Ivana Paola Díaz Sagredo</h3>
+        <span>Estudiante · 2do Semestre · UABCS</span>
+      </div>
+    </div>
+    <p>
+      Estudiante de segundo semestre de Ingeniería en Pesquerías en la
+      Universidad Autónoma de Baja California Sur. Mi enfoque profesional
+      se orienta al estudio integral de los sistemas pesqueros: recursos
+      marinos, sustentabilidad y manejo responsable de las pesquerías del
+      noroeste de México. Cuento además con formación técnica en Alimentos
+      y Bebidas por el CONALEP Plantel La Paz.
+    </p>
+  </section>
+
+  <section id="educacion">
+    <p class="section-label">Formación académica</p>
+    <h2>Educación</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🎓</div>
+        <h3>Ing. en Pesquerías</h3>
+        <p>Universidad Autónoma de Baja California Sur — La Paz, B.C.S.</p>
+        <p class="meta">2do Semestre · En curso</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📜</div>
+        <h3>Técnico en ALBE</h3>
+        <p>Alimentos y Bebidas — CONALEP Plantel La Paz</p>
+        <p class="meta">Concluido</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="areas">
+    <p class="section-label">Intereses académicos</p>
+    <h2>Áreas de Enfoque</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">🐟</div>
+        <h3>Recursos Pesqueros</h3>
+        <p>Estudio y análisis de especies de interés comercial en el Pacífico mexicano.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌊</div>
+        <h3>Ecosistemas Marinos</h3>
+        <p>Ecología costera, oceanografía y conservación de hábitats acuáticos.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>Sustentabilidad</h3>
+        <p>Manejo sustentable y políticas de aprovechamiento responsable de pesquerías.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🍽️</div>
+        <h3>Inocuidad Alimentaria</h3>
+        <p>Formación técnica en manejo higiénico de alimentos y bebidas (ALBE).</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="habilidades">
+    <p class="section-label">Competencias</p>
+    <h2>Habilidades</h2>
+    <div class="skills-grid">
+      <span class="skill-tag">Biología Marina</span>
+      <span class="skill-tag">Oceanografía</span>
+      <span class="skill-tag">Manejo de Pesquerías</span>
+      <span class="skill-tag">Inocuidad Alimentaria</span>
+      <span class="skill-tag">Alimentos y Bebidas</span>
+      <span class="skill-tag">Trabajo en campo</span>
+      <span class="skill-tag">Análisis de datos</span>
+      <span class="skill-tag">Sustentabilidad</span>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2025 · Ivana Paola Díaz Sagredo &nbsp;·&nbsp; La Paz, B.C.S., México</p>
+</footer>
+
+<script>
+  const sections = document.querySelectorAll('section');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  sections.forEach(s => io.observe(s));
+</script>
+</body>
+</html>
